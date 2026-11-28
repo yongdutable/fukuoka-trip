@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>후쿠오카 출장기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Do+Hyeon&family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
 <style>
 /* Layout: one narrow column, a sticky day switcher, each day as a vertical time rail like a train timetable */
 :root{
@@ -243,6 +243,41 @@ ol.rail li .kl{font-size:13.5px}
 .daybtn span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .memolink{text-align:center;margin:16px 0 0;font-size:13px}
 .memolink a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--muted)}
+
+/* bright single theme */
+:root,:root[data-theme="dark"]{
+  --bg:#f2f9ff; --surface:#ffffff; --ink:#22384a; --muted:#6b8193; --line:#d6e6f2;
+  --accent:#1f8fd6; --accent-soft:#dff1fd; --yuzu:#ffc93c; --yuzu-soft:#fff4cc; --warn:#e2574c; --outline:#22384a;
+  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e2574c;--k-shop:#8a63d2;--k-sight:#1f8fd6;--k-move:#8a9aa6;--k-cafe:#a0673f;--k-stay:#139aa0;
+  --land:#f7f3ea;--sea:#d7eefb;--road:#f2b544;--rail:#9aa9b4;
+  --dd-sea:#ffffff;--dd-dot:#e3eef6;--dd-land:#c9f2dc;--dd-ink:#22384a;--dd-line:#22384a;--dd-pin:#ffffff;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#f2f9ff; --surface:#ffffff; --ink:#22384a; --muted:#6b8193; --line:#d6e6f2;
+  --accent:#1f8fd6; --accent-soft:#dff1fd; --yuzu:#ffc93c; --yuzu-soft:#fff4cc; --warn:#e2574c; --outline:#22384a;
+  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e2574c;--k-shop:#8a63d2;--k-sight:#1f8fd6;--k-move:#8a9aa6;--k-cafe:#a0673f;--k-stay:#139aa0;
+  --land:#f7f3ea;--sea:#d7eefb;--road:#f2b544;--rail:#9aa9b4;
+  --dd-sea:#ffffff;--dd-dot:#e3eef6;--dd-land:#c9f2dc;--dd-ink:#22384a;--dd-line:#22384a;--dd-pin:#ffffff;
+  color-scheme:light}}
+body{background:var(--bg) radial-gradient(#dcecf8 1.2px,transparent 1.3px) 0 0/18px 18px}
+body::before{background:var(--bg)}
+nav{background:var(--bg)}
+.kicker{margin:0 0 2px;font-family:var(--hand);font-weight:700;font-size:18px;color:var(--muted);letter-spacing:.06em}
+h1.logo{font-family:"Gasoek One","Do Hyeon",sans-serif;color:var(--yuzu);font-size:clamp(40px,12vw,60px);-webkit-text-stroke:2.5px var(--outline);text-shadow:4px 4px 0 var(--outline)}
+.dayhead h2{font-family:"Gasoek One","Do Hyeon",sans-serif;color:var(--yuzu)}
+.daybtn b{color:var(--accent)}
+.doodle .ar{stroke:#1f8fd6}.doodle .ahh{fill:#1f8fd6}.doodle .pd{fill:#1f8fd6}
+.doodle .pin:hover circle,.doodle .pin:focus circle{fill:var(--yuzu-soft)}
+nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.say{background:#fff}
+ul.notelist{list-style:none;margin:4px 0 2px;padding:8px 10px;background:var(--accent-soft);border-radius:10px;display:grid;gap:3px;font-size:13px;color:var(--ink)}
+ul.notelist li{position:relative;padding-left:12px;line-height:1.5}
+ul.notelist li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+details.more .alt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;display:grid;gap:6px}
+details.more .alt p{margin:0;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+details.more .alt p:last-child{border-bottom:0;padding-bottom:0}
+ol.rail li ul.notelist li,ol.rail li[data-kind] ul.notelist li{display:block;padding:0 0 0 12px;border:0;grid-template-columns:none;column-gap:0}
+ol.rail li ul.notelist li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent);border:0}
 </style>
 </head>
 <body>
@@ -250,6 +285,7 @@ ol.rail li .kl{font-size:13.5px}
 
 <div class="wrap">
 <header>
+  <p class="kicker">용두테이블의</p>
   <h1 class="logo">후쿠오카 출장기</h1>
   <p class="sub">12.26 – 12.30 · 4박 5일</p>
 </header>
@@ -524,6 +560,14 @@ ol.rail li .kl{font-size:13.5px}
   function gm(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+  // split long notes into short bullet lines
+  document.querySelectorAll('ol.rail > li > .note').forEach(function(n){
+    var parts=n.innerHTML.split(/\s·\s/).map(function(x){return x.trim()}).filter(Boolean);
+    if(parts.length<2)return;
+    var ul=document.createElement('ul');ul.className='note notelist';
+    parts.forEach(function(x){var li=document.createElement('li');li.innerHTML=x;ul.appendChild(li)});
+    n.replaceWith(ul);
+  });
   // fold notes into "자세히"
   document.querySelectorAll('ol.rail > li').forEach(function(li){
     var extra=[].filter.call(li.children,function(c){return c.classList.contains('note')||c.classList.contains('alt')});
@@ -572,9 +616,9 @@ ol.rail li .kl{font-size:13.5px}
     });
   }
   function build(id){
-    if(maps[id]){maps[id].invalidateSize();return}
+    var el=document.getElementById('map-'+(id==='overview'?'overview':id));if(!el||!el.offsetWidth)return;
+    if(maps[id]){maps[id].invalidateSize();if(!maps[id]._fitted){maps[id].fitBounds(maps[id]._bb,{padding:[30,30],maxZoom:14});maps[id]._fitted=true}return}
     if(!window.L)return;
-    var el=document.getElementById('map-'+(id==='overview'?'overview':id));if(!el)return;
     var map=L.map(el,{zoomControl:true,attributionControl:true,minZoom:7,maxZoom:18,zoomSnap:.5,
       maxBounds:[[32.4,129.4],[34.4,132.4]]});
     map.attributionControl.setPrefix(false).addAttribution('핀 위치는 대략');
@@ -591,7 +635,7 @@ ol.rail li .kl{font-size:13.5px}
       m.bindPopup('<b>'+EMOJI[x[0]]+' '+esc(x[1])+'</b><br>'+esc(x[2])+'<br><span style="color:var(--muted)">'+(id==='overview'?esc(INFO[d][1])+' · ':'')+esc(x[6])+'</span><br><a href="'+gm(x[5])+'" target="_blank" rel="noopener">구글맵에서 보기 ↗</a>');
       ms.push(m);ll.push([x[3],x[4]]);
     })});
-    map.fitBounds(L.latLngBounds(ll),{padding:[30,30],maxZoom:15});
+    map._bb=L.latLngBounds(ll);map.fitBounds(map._bb,{padding:[30,30],maxZoom:14});map._fitted=true;
     var dc=function(){declutter(map,ms)};
     map.on('zoomend moveend',dc);setTimeout(dc,0);
     maps[id]=map;
