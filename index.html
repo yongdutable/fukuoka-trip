@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>후쿠오카 출장기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Do+Hyeon&family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gasoek+One&family=Do+Hyeon&family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
 <style>
 /* Layout: one narrow column, a sticky day switcher, each day as a vertical time rail like a train timetable */
 :root{
@@ -246,27 +246,27 @@ ol.rail li .kl{font-size:13.5px}
 
 /* bright single theme */
 :root,:root[data-theme="dark"]{
-  --bg:#f2f9ff; --surface:#ffffff; --ink:#22384a; --muted:#6b8193; --line:#d6e6f2;
-  --accent:#1f8fd6; --accent-soft:#dff1fd; --yuzu:#ffc93c; --yuzu-soft:#fff4cc; --warn:#e2574c; --outline:#22384a;
-  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e2574c;--k-shop:#8a63d2;--k-sight:#1f8fd6;--k-move:#8a9aa6;--k-cafe:#a0673f;--k-stay:#139aa0;
-  --land:#f7f3ea;--sea:#d7eefb;--road:#f2b544;--rail:#9aa9b4;
-  --dd-sea:#ffffff;--dd-dot:#e3eef6;--dd-land:#c9f2dc;--dd-ink:#22384a;--dd-line:#22384a;--dd-pin:#ffffff;
+  --bg:#fff1f5; --surface:#ffffff; --ink:#3a2a33; --muted:#8d7380; --line:#f6d3de;
+  --accent:#e8457f; --accent-soft:#ffe1eb; --yuzu:#ff5a92; --yuzu-soft:#fff3d6; --warn:#d9534f; --outline:#3a2a33;
+  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e8457f;--k-shop:#8a63d2;--k-sight:#2f86c9;--k-move:#9a8a92;--k-cafe:#a0673f;--k-stay:#139aa0;
+  --land:#fbf3ea;--sea:#dcedf7;--road:#f2b544;--rail:#a99aa2;
+  --dd-sea:#ffffff;--dd-dot:#f8e1e8;--dd-land:#c9f2dc;--dd-ink:#3a2a33;--dd-line:#3a2a33;--dd-pin:#ffffff;
   color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#f2f9ff; --surface:#ffffff; --ink:#22384a; --muted:#6b8193; --line:#d6e6f2;
-  --accent:#1f8fd6; --accent-soft:#dff1fd; --yuzu:#ffc93c; --yuzu-soft:#fff4cc; --warn:#e2574c; --outline:#22384a;
-  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e2574c;--k-shop:#8a63d2;--k-sight:#1f8fd6;--k-move:#8a9aa6;--k-cafe:#a0673f;--k-stay:#139aa0;
-  --land:#f7f3ea;--sea:#d7eefb;--road:#f2b544;--rail:#9aa9b4;
-  --dd-sea:#ffffff;--dd-dot:#e3eef6;--dd-land:#c9f2dc;--dd-ink:#22384a;--dd-line:#22384a;--dd-pin:#ffffff;
+  --bg:#fff1f5; --surface:#ffffff; --ink:#3a2a33; --muted:#8d7380; --line:#f6d3de;
+  --accent:#e8457f; --accent-soft:#ffe1eb; --yuzu:#ff5a92; --yuzu-soft:#fff3d6; --warn:#d9534f; --outline:#3a2a33;
+  --k-meal:#f08a24;--k-walk:#2eaa6a;--k-onsen:#e8457f;--k-shop:#8a63d2;--k-sight:#2f86c9;--k-move:#9a8a92;--k-cafe:#a0673f;--k-stay:#139aa0;
+  --land:#fbf3ea;--sea:#dcedf7;--road:#f2b544;--rail:#a99aa2;
+  --dd-sea:#ffffff;--dd-dot:#f8e1e8;--dd-land:#c9f2dc;--dd-ink:#3a2a33;--dd-line:#3a2a33;--dd-pin:#ffffff;
   color-scheme:light}}
-body{background:var(--bg) radial-gradient(#dcecf8 1.2px,transparent 1.3px) 0 0/18px 18px}
+body{background:var(--bg) radial-gradient(#fbd9e4 1.2px,transparent 1.3px) 0 0/18px 18px}
 body::before{background:var(--bg)}
 nav{background:var(--bg)}
 .kicker{margin:0 0 2px;font-family:var(--hand);font-weight:700;font-size:18px;color:var(--muted);letter-spacing:.06em}
 h1.logo{font-family:"Gasoek One","Do Hyeon",sans-serif;color:var(--yuzu);font-size:clamp(40px,12vw,60px);-webkit-text-stroke:2.5px var(--outline);text-shadow:4px 4px 0 var(--outline)}
 .dayhead h2{font-family:"Gasoek One","Do Hyeon",sans-serif;color:var(--yuzu)}
 .daybtn b{color:var(--accent)}
-.doodle .ar{stroke:#1f8fd6}.doodle .ahh{fill:#1f8fd6}.doodle .pd{fill:#1f8fd6}
+.doodle .ar{stroke:#e8457f}.doodle .ahh{fill:#e8457f}.doodle .pd{fill:#e8457f}
 .doodle .pin:hover circle,.doodle .pin:focus circle{fill:var(--yuzu-soft)}
 nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .say{background:#fff}
@@ -278,6 +278,12 @@ details.more .alt p{margin:0;padding-bottom:6px;border-bottom:1px dashed var(--l
 details.more .alt p:last-child{border-bottom:0;padding-bottom:0}
 ol.rail li ul.notelist li,ol.rail li[data-kind] ul.notelist li{display:block;padding:0 0 0 12px;border:0;grid-template-columns:none;column-gap:0}
 ol.rail li ul.notelist li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent);border:0}
+
+.dots{color:transparent;background:radial-gradient(#b8124f 1.6px,transparent 1.9px) 0 0/7px 7px,#ff6a9c;-webkit-background-clip:text;background-clip:text;text-shadow:none}
+h1.logo{font-family:"Black Han Sans","Do Hyeon",sans-serif;font-weight:400;color:transparent;background:radial-gradient(#b8124f 1.6px,transparent 1.9px) 0 0/7px 7px,#ff6a9c;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:2.5px var(--outline);text-shadow:none;filter:drop-shadow(4px 4px 0 var(--outline));font-size:clamp(44px,13vw,64px);letter-spacing:.01em}
+.dayhead h2{font-family:"Black Han Sans","Do Hyeon",sans-serif;color:transparent;background:radial-gradient(#b8124f 1.3px,transparent 1.6px) 0 0/5px 5px,#ff6a9c;-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(2px 2px 0 var(--outline))}
+nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
 <body>
