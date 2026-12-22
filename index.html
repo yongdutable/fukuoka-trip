@@ -213,10 +213,9 @@ h1.logo{font-size:clamp(44px,13vw,64px);-webkit-text-stroke:2.5px var(--outline)
 ol.rail{border-left:0;margin-left:0}
 ol.rail li,ol.rail li[data-kind]{display:grid;grid-template-columns:54px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 ol.rail li:last-child{border-bottom:0}
-ol.rail li.booked,ol.rail li.booked[data-kind]{background:linear-gradient(90deg,rgba(120,205,160,.32),rgba(120,205,160,.04) 92%);box-shadow:inset 4px 0 0 #4fbf86;border-radius:0 12px 12px 0;padding-left:12px;border-bottom-color:transparent}
-ol.rail li.booked .t{color:#2f9e63;font-weight:700}
+ol.rail li.booked .t{background:radial-gradient(circle,rgba(236,95,130,.30) 1.1px,transparent 1.6px) 0 0/6px 6px,rgba(236,95,130,.10);border-radius:10px;padding:3px 8px;margin-left:-8px;align-self:start;width:fit-content}
 .booklegend{display:flex;align-items:center;gap:8px;justify-content:center;margin:12px 0 0;font-size:13px;color:var(--muted)}
-.booklegend i{display:inline-block;width:28px;height:14px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,rgba(95,191,138,.5),rgba(95,191,138,.1));box-shadow:inset 3px 0 0 #5fbf8a}
+.booklegend i{display:inline-block;width:30px;height:16px;border-radius:8px;background:radial-gradient(circle,rgba(236,95,130,.30) 1.1px,transparent 1.6px) 0 0/6px 6px,rgba(236,95,130,.10)}
 
 ol.rail li::before,ol.rail li[data-kind]::before{content:none}
 ol.rail li > .t{position:static;width:auto;text-align:left;grid-row:1 / span 3;font-size:17px;padding-top:1px;color:var(--ink)}
@@ -340,7 +339,7 @@ details.mapbox summary{justify-content:flex-end;padding:8px 0;min-height:32px}
     <a class="daybtn" href="#day4"><b>Day 4</b><span class="em">🍱</span><span>히타</span></a>
     <a class="daybtn" href="#day5"><b>Day 5</b><span class="em">✈️</span><span>집으로</span></a>
   </div>
-  <p class="booklegend"><i></i>초록 표시 = 예약·확정된 일정</p>
+  <p class="booklegend"><i></i>분홍 땡땡이 시간 = 예약·확정된 일정</p>
   <p class="memolink"><a href="#memo">📝 예약 · 예산 · 숙소 메모</a></p>
   <p class="memolink"><a href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener">🛬 Visit Japan Web (입국 수속)</a></p>
 </section>
